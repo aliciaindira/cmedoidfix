@@ -1,0 +1,5 @@
+Nama Variabel,Deskripsi
+tanggal,Tanggal observasi curah hujan harian.
+PRECTOTCORR,Curah hujan harian (mm/hari) dari NASA POWER (PRECTOTCORR).
+Wilayah,Nama kabupaten/kota tempat data curah hujan direpresentasikan.
+nama_bulan,Nama bulan hasil ekstraksi dari variabel tanggal.
