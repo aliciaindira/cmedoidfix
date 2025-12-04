@@ -84,7 +84,7 @@ df_map = df_map.dropna(subset=['Latitude', 'Longitude'])
 # Cluster colors
 cluster_colors = {
     1: '#2ecc71',  # Green
-    2: '#f39c12',  # Orange
+    2: '#e74c3c',  # Red
     3: '#3498db'   # Blue
 }
 
@@ -207,7 +207,22 @@ with tabs[0]:
         ).add_to(m)
     
     # Display map
-    st_folium(m, width=None, height=600)
+    map_data = st_folium(m, width=None, height=600, returned_objects=[])
+    
+    # Download button using HTML export
+    st.markdown("---")
+    col1, col2, col3 = st.columns([2, 1, 2])
+    with col2:
+        # Save map to HTML
+        map_html = m._repr_html_()
+        st.download_button(
+            label="📥 Download Peta (HTML)",
+            data=map_html,
+            file_name="peta_clustering_jatim.html",
+            mime="text/html",
+            use_container_width=True,
+            help="Download peta sebagai file HTML yang bisa dibuka di browser"
+        )
     
     # Info
     st.info("""
@@ -216,6 +231,7 @@ with tabs[0]:
     - Zoom in/out dengan scroll mouse atau tombol +/-
     - Drag untuk menggeser peta
     - Filter cluster di sidebar untuk fokus pada cluster tertentu
+    - Download peta sebagai HTML dan buka di browser untuk screenshot/print
     """)
 
 with tabs[1]:

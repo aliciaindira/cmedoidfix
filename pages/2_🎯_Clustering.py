@@ -34,7 +34,7 @@ if df_cluster.empty:
     st.stop()
 
 # Tabs
-tab1, tab2, tab3, tab4, tab5 = st.tabs(["🎯 Hasil Cluster", "🗺️ Cluster Members", "📊 Statistik", "🔥 DTW Heatmap", "🤖 AI Insights"])
+tab1, tab2, tab3, tab4 = st.tabs(["🎯 Hasil Cluster", "🗺️ Cluster Members", "🔥 DTW Heatmap", "🤖 AI Insights"])
 
 # ============================================================================
 # TAB 1: HASIL CLUSTER
@@ -173,7 +173,7 @@ with tab2:
         st.plotly_chart(fig_box, use_container_width=True)
 
 # ============================================================================
-# TAB 3: STATISTIK CLUSTER
+# TAB 3: DTW HEATMAP
 # ============================================================================
 with tab3:
     st.markdown("### 📊 Statistik Detail per Cluster")
@@ -227,7 +227,7 @@ with tab3:
         st.plotly_chart(fig_radar, use_container_width=True)
 
 # ============================================================================
-# TAB 4: DTW HEATMAP
+# TAB 4: AI INSIGHTS
 # ============================================================================
 with tab4:
     st.markdown("### 🔥 DTW Distance Matrix Heatmap")
@@ -260,10 +260,7 @@ with tab4:
     else:
         st.warning("⚠️ Data DTW matrix tidak ditemukan")
 
-# ============================================================================
-# TAB 5: AI INSIGHTS
-# ============================================================================
-with tab5:
+
     st.markdown("### 🤖 AI Analysis of Clustering Results")
     
     gemini = get_gemini_handler()
